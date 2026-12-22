@@ -6,6 +6,10 @@
 
 **[Explore the live demo](https://abuloura.github.io/agentscope-eval/)** · [Technical report](docs/AgentScope-report.pdf) · [One-page brief](docs/Founder-brief.pdf) · [Verification](docs/Checklist.md)
 
+[![Streamlit execution explorer comparing three policies after a lost invoice acknowledgement](docs/screens/execution-explorer.png)](https://abuloura.github.io/agentscope-eval/)
+
+*The Streamlit app shows why two agents reported failure after a successful invoice send. The guarded policy retried with the same key and confirmed one delivery.*
+
 ### A 60-second walkthrough
 
 1. Open the demo. Choose **Wording audit** and search for **P09-0-AR** or **P09-0-EN**. The customer explicitly rules out a refund. Expand the calls to see which rule still triggered one.
@@ -91,7 +95,7 @@ flowchart TD
 - `results/` holds SQLite traces, CSV results, JSON metrics and the software versions used for verification.
 - `tests/` covers policies, negative scoring controls, database isolation, the ASGI app and Streamlit.
 - `docs/` contains the report, interactive reader, methods, diagrams and roadmap.
-- `scripts/capture.py` and the GitHub workflow capture real dashboard images when a browser and local ports are available. No browser screenshots are included in this build.
+- `scripts/capture.py` and the GitHub workflow capture real dashboard images when a browser and local ports are available. The embedded screenshot is from a hosted Chromium run. The automated workflow captures five dashboard views.
 
 ## Optional local model
 
@@ -112,7 +116,7 @@ python -m playwright install chromium
 python scripts/capture.py
 ```
 
-This starts Streamlit on loopback port 8572 and writes images and a gallery under `docs/`. It requires browser support. The automated CI job is configured, and its remote execution is unverified.
+This starts Streamlit on loopback port 8572 and writes images and a gallery under `docs/`. It requires browser support. A [hosted verification run](https://github.com/AbuLoura/agentscope-eval/actions/runs/51133519928/job/157910228123) exercised the full installation on Python 3.12, including FastAPI, Pytest and Chromium.
 
 ## Further reading
 

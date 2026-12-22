@@ -33,17 +33,22 @@ def pct(x):
 
 def chart(fig,height=335):
     fig.update_layout(height=height,paper_bgcolor="#101e31",plot_bgcolor="#101e31",
-        font=dict(family="Arial",color="#c8d7eb",size=12),margin=dict(l=22,r=32,b=28,t=32),
+        font=dict(family="Arial",color="#c8d7eb",size=12),margin=dict(l=48,r=36,b=50,t=42),
         legend=dict(orientation="h",y=1.14,x=0),legend_title_text="",hoverlabel=dict(bgcolor="#203550"))
-    fig.update_xaxes(gridcolor="#25364c",zeroline=False)
-    fig.update_yaxes(gridcolor="#25364c",zeroline=False)
+    # Leave room for categorical tick labels even during the first plot resize.
+    if fig.data and getattr(fig.data[0], "orientation", None) == "h":
+        fig.update_layout(margin_l=154, margin_b=60)
+    elif fig.data and fig.data[0].type=="heatmap":
+        fig.update_layout(margin_l=85 if height<=350 else 175)
+    fig.update_xaxes(gridcolor="#25364c",zeroline=False,automargin=True,title_standoff=10)
+    fig.update_yaxes(gridcolor="#25364c",zeroline=False,automargin=True,title_standoff=10)
     st.plotly_chart(fig,width="stretch",theme=None,config={"displayModeBar":False})
 
 def heat(df,key):
     matrix=df.pivot_table(index=key,columns="agent",values="success",aggfunc="mean").astype(float)
     fig=px.imshow(matrix,zmin=0,zmax=1,color_continuous_scale=["#512d4d","#243958","#156b72","#318875"],
                   text_auto=".0%",aspect="auto",labels={"color":"Pass rate"})
-    fig.update_layout(coloraxis_showscale=False)
+    fig.update_layout(coloraxis_showscale=False, xaxis_title=None, yaxis_title=None)
     fig.update_traces(textfont=dict(size=14,color="white"))
     chart(fig, max(230,95+len(matrix)*36))
 
