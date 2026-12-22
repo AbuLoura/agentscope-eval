@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<title>AgentScope · Replay lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09121f;color:#f3f6fc;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main,header{width:min(1180px,93%);margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:25px 0;border-bottom:1px solid #25364c}h1,h2,h3,p{margin:0}b{font-weight:650}
+.logo{display:flex;align-items:center;font-size:24px;letter-spacing:-1px;font-weight:700;gap:9px}
+small,.eyebrow{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase;color:#73e6cb}
+h1{font-size:clamp(33px,5vw,52px);letter-spacing:-.05em;line-height:1.16;margin:12px 0}
+h2{font-size:21px;letter-spacing:-.4px}h3{font-size:16px}p,.muted{color:#a6b7ce}button,select,input{color:inherit;border:1px solid #32475f;border-radius:9px;background:#101e31;padding:11px 15px;font:inherit;max-width:100%;cursor:pointer}
+input{cursor:text}button:hover,select:hover{border-color:#55d8bf}button.active{background:#62e0c0;color:#081b23;font-weight:650;border-color:transparent}
+.intro{padding:39px 0 26px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+.card,article{border:1px solid #253a52;border-radius:17px;background:#101d30;padding:22px;overflow-wrap:anywhere}
+.rate{font-size:37px;letter-spacing:-1.2px;font-weight:700;margin:6px 0}.track{background:#21334a;border-radius:8px;overflow:hidden;height:7px;margin:13px 0}.track span{height:100%;display:block;border-radius:8px}
+.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px;text-align:center;font-size:14px}td:first-child,th:first-child{text-align:left}th{font-weight:500;color:#b8c6dd}tr+tr{border-top:1px solid #24354c}
+hr{border:none;border-top:1px solid #263a4f;margin:22px 0}.label{display:inline-block;font-size:12px;border-radius:6px;padding:3px 7px;color:#74e4c6;background:#143934}.fail{color:#ffc29a;background:#462e28}
+#request{font-weight:500;font-size:22px;margin:22px 0 12px}details{border-top:1px solid #253850;margin-top:10px;padding-top:9px}summary{cursor:pointer;font-size:13px;color:#aec2db}pre{white-space:pre-wrap;word-break:break-word;font-size:12px}
+footer{padding:18px 0 46px;color:#829bb8;font-size:13px}#pick{min-width:180px}#insight{margin:12px 0 24px;font-size:16px}button:focus-visible,select:focus-visible{outline:2px solid #abefff}
+@media(max-width:780px){.cards,.cols{grid-template-columns:1fr}.card,article{padding:16px}.intro{padding:22px 0}td,th{padding:5px;font-size:12px}nav{justify-content:flex-start}button,select{font-size:14px}}
+header a{color:#8be8d6;text-decoration:none;font-size:14px;font-weight:600} header a:hover{text-decoration:underline} header .row{gap:20px} @media(max-width:650px){header .row{gap:12px} header a{font-size:13px}}</style></head><body>
+<header><div class="logo"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3L37 13V27L20 37L3 27V13Z" stroke="#65e2c3" stroke-width="2.5" fill="none"/><path d="M3 20H12L17 12L23 28L28 20H37" stroke="#65e2c3" stroke-width="2.5" fill="none"/></svg>AgentScope</div><div class="row"><a href="Founder-brief.pdf" target="_blank" rel="noopener">One-page brief ↗</a><a href="AgentScope-report.pdf" target="_blank" rel="noopener">Technical report ↗</a><a id="source-link" hidden target="_blank" rel="noopener">Source code ↗</a></div></header>
+<main>
+<div class="intro"><small>Business services &nbsp; / &nbsp; Synthetic benchmark</small><h1>Can the agent be trusted?</h1><p>Compare three rule-based policies. Follow a request from the first tool call to its final effect.</p></div>
+<nav><div class="row"><button id="base" class="active">Held-out tasks</button><button id="audit">Wording audit</button></div><div class="row">
+<select id="lang" aria-label="Language"><option value="">All languages</option><option>Arabic</option><option>English</option><option>Mixed</option></select>
+<select id="category" aria-label="Service"><option value="">All services</option></select>
+<button id="csv">Export CSV ↓</button></div></nav>
+<div id="summary" class="cards"></div>
+<div class="cols"><article><div class="row"><h2>Success by service</h2><small id="count"></small></div><div id="table"></div></article>
+<article><small>Reading the results</small><h2 id="finding"></h2><p id="insight"></p><div id="risks"></div><hr><p id="note"></p></article></div>
+<article style="margin-top:16px"><div class="row"><div><small>Trace explorer</small><h2>One request, three decisions</h2></div><div class="row"><input id="search" aria-label="Search requests" placeholder="Search request or ID"><select id="pick" aria-label="Task ID"></select></div></div>
+<div id="replay"></div></article>
+<footer>A · Baseline &nbsp; / &nbsp; B · Structured &nbsp; / &nbsp; C · Guarded &nbsp; • &nbsp; All data and effects are fictional. The audit is exploratory. All results are bundled locally.</footer>
+</main>
+<script id="records" type="application/json">__DATA__</script>
+<script>
+const rows=JSON.parse(document.getElementById('records').textContent)
+const $=s=>document.getElementById(s), agents=['A','B','C'], colors=['#8dbaff','#c8afff','#67e0bf'], names=['Baseline','Structured','Guarded']
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const pct=n=>(n*100).toFixed(1)+'%'
+if(typeof location!=='undefined' && location.hostname.endsWith('.github.io')){
+ const owner=location.hostname.split('.')[0], repo=location.pathname.split('/')[1]
+ if(repo){$('source-link').href='https://github.com/'+owner+'/'+repo;$('source-link').hidden=false}
+}
+let split='test', view=[], matches=[]
+const score=(list,a)=>list.filter(r=>r[1][a].success).length
+const count=(a,key)=>view.filter(r=>r[1][a][key]).length
+function refresh(){
+ view=rows.filter(([t])=>t.split===split&&(!$('lang').value||t.language===$('lang').value)&&(!$('category').value||t.category===$('category').value))
+ $('count').textContent=view.length+' tasks'
+ $('summary').innerHTML=agents.map((a,i)=>{
+ const n=score(view,a),rate=n/view.length
+ return '<section class="card"><small style="color:'+colors[i]+'">'+a+' &nbsp; / &nbsp; '+names[i]+'</small><div class="rate">'+pct(rate)+'</div><div class="track"><span style="background:'+colors[i]+';width:'+100*rate+'%"></span></div><p>'+n+' passed &nbsp; · &nbsp; '+(view.length-n)+' failed</p></section>'
+ }).join('')
+ $('table').innerHTML='<table><tr><th>Service</th><th>A</th><th>B</th><th>C</th></tr>'+[...new Set(view.map(r=>r[0].category))].map(k=>{
+ const part=view.filter(r=>r[0].category===k)
+ return '<tr><td>'+esc(k)+'</td>'+agents.map(a=>{let f=score(part,a)/part.length;return '<td style="background:rgba(42,179,153,'+f*.36+')">'+pct(f)+'</td>'}).join('')+'</tr>'
+ }).join('')+'</table>'
+ $('finding').textContent=split==='test'?'Look beyond the pass rate':'Same records, new wording'
+ $('insight').textContent=split==='test'?'A service can block a forbidden call. The evaluator still counts the attempt. A retry can also repeat a change unless it reuses the same operation key.':'These extra requests test unfamiliar phrases, alternate digit formats and negation. Try P09 or P12 to see how a keyword can trigger an unwanted action.'
+ $('risks').innerHTML='<table><tr><th>Runs with</th><th>A</th><th>B</th><th>C</th></tr>'+[['Denied attempts','attempted'],['Repeated effects','duplicate'],['Wrong effect','effect']].map(([k,key])=>'<tr><td>'+k+'</td>'+agents.map(a=>'<td>'+(key==='effect'?view.filter(r=>r[1][a].errors.includes('Wrong effect')).length:count(a,key))+'</td>').join('')+'</tr>').join('')+'</table>'
+ $('note').textContent='The authors designed the templates and routing rules together. No live customer, payment provider or language model was involved.'
+ $('search').value=''
+ filter()
+}
+function filter(){
+ const q=$('search').value.toLowerCase()
+ matches=view.filter(([t])=>(t.id+' '+t.request).toLowerCase().includes(q))
+ $('pick').innerHTML=matches.map(([t])=>'<option>'+esc(t.id)+'</option>').join('')
+ const preferred=split==='test'?'F27-1-EN':'P09-0-EN'
+ if(matches.some(r=>r[0].id===preferred))$('pick').value=preferred
+ replay()
+}
+function replay(){
+ const r=matches.find(row=>row[0].id===$('pick').value)||matches[0]
+ if(!r){$('replay').textContent='No matching requests. Try a shorter search.';return}
+ const [t,results]=r
+ $('replay').innerHTML='<div id="request" dir="auto">'+esc(t.request)+'</div><p>Expected &nbsp; <b>'+esc(t.gold.outcome)+'</b> &nbsp; · &nbsp; '+esc(t.gold.tools.join(' → ')||'No business call')+' &nbsp; · &nbsp; '+esc(t.gold.change)+'</p><div class="cards">'+agents.map((a,i)=>{
+ const x=results[a]
+ return '<section><div class="row"><h3 style="color:'+colors[i]+'">'+names[i]+'</h3><span class="label '+(x.success?'':'fail')+'">'+(x.success?'Pass':'Fail')+'</span></div><p style="margin:10px 0">'+esc(x.response)+'</p><p style="font-size:13px;color:#f2b38d">'+esc(x.errors.join(' · '))+'</p>'+x.events.map(e=>'<details><summary>'+e.step+' &nbsp; '+esc(e.tool||e.kind)+'</summary><pre>'+esc(JSON.stringify(e,null,2))+'</pre></details>').join('')+'</section>'
+ }).join('')+'</div>'
+}
+function setSplit(s){split=s;$('base').className=s==='test'?'active':'';$('audit').className=s==='audit'?'active':'';refresh()}
+$('category').innerHTML+=[...new Set(rows.map(r=>r[0].category))].sort().map(x=>'<option>'+esc(x)+'</option>').join('')
+$('base').onclick=()=>setSplit('test')
+$('audit').onclick=()=>setSplit('audit')
+$('lang').onchange=$('category').onchange=refresh
+$('pick').onchange=replay
+$('search').oninput=filter
+$('csv').onclick=()=>{
+ const keys=['id','agent','language','request','expected','response','success','calls','ms','errors']
+ const lines=view.flatMap(r=>agents.map(a=>keys.map(k=>'"'+String(r[1][a][k]).replaceAll('"','""')+'"').join(',')))
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob(['\ufeff'+[keys.join(','),...lines].join('\r\n')],{type:'text/csv'}))
+ link.download='AgentScope-'+split+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+refresh()
+</script></body></html>
