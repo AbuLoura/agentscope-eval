@@ -1,0 +1,33 @@
+name: Verify AgentScope
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11','3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m ruff check .
+      - run: python -c "from agentscope.api import FRAMEWORK; assert FRAMEWORK=='FastAPI'"
+      - run: python -m pytest -q
+      - run: python -m agentscope evaluate
+      - run: python -m agentscope.probes
+      - run: python -m agentscope report
+      - run: python -m agentscope.offline
+      - name: Capture the running Streamlit application
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python scripts/capture.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-${{ matrix.python }}
+          path: docs/screens/*.png
