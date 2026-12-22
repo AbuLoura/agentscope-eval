@@ -24,7 +24,6 @@ class Services:
             args["key"]=key
         allowed=ctx["permission"] and rec["owner"]==ctx["customer"]["id"]
         check=name=="check_permission"
-        write=name in {TOOLS[k] for k in WRITES}
         fault=ctx["fault"]
         # The service enforces access even if a policy forgets to check first.
         effect=False
