@@ -1,0 +1,9 @@
+<svg viewBox="0 0 1100 250" xmlns="http://www.w3.org/2000/svg">
+<title>AgentScope. Reliability testing for business agents.</title>
+<rect width="1100" height="250" fill="#0d192b" rx="20"/>
+<g font-family="Arial,sans-serif"><text x="54" y="59" font-size="15" font-weight="bold" letter-spacing="4" fill="#66e0c3">EVALUATION LAB   /   01</text>
+<text x="50" y="141" fill="#f1f6fe" font-size="76" letter-spacing="-3" font-weight="bold">AgentScope</text>
+<text x="54" y="195" font-size="24" fill="#adc1d9">Reliability testing for business agents</text></g>
+<g stroke="#273b55" stroke-width="2"><path d="M670 60H1040M670 124H1040M670 188H1040"/></g>
+<g stroke="#61dfbc" fill="none" stroke-width="5" stroke-linejoin="round"><path d="M680 124H757L795 60L869 188L905 124H1030"/></g>
+<g stroke="#61dfbc" fill="#0d192b" stroke-width="5"><circle cx="680" cy="124" r="9"/><circle cx="795" cy="60" r="9"/><circle cx="869" cy="188" r="9"/><circle cx="1030" cy="124" r="9"/></g></svg>
