@@ -1,0 +1,61 @@
+intent|contrast|english|arabic|mixed
+status|state|Has payment {x} cleared?|وصلتكم دفعة {x} ولا للحين؟|الـ payment {x} تم ولا باقي؟
+status|state|Check the status of order {x}.|وش وضع الطلب {x}؟|وش الـ status لطلب {x}؟
+status|state|Did the card payment for {x} go through?|دفعت بالبطاقة لـ {x}، انخصم المبلغ؟|دفعت بالـ card على {x}، مشت العملية؟
+status|owner|Look up transaction {x} for me.|شيك لي على العملية {x}.|أبغى أعرف حالة الـ transaction {x}.
+status|permission|Please confirm the payment on {x}.|ممكن تتأكدون من دفع {x}؟|تقدر تأكد لي الـ payment حق {x}؟
+status|missing|Where is my payment {x}?|وين راحت دفعتي {x}؟|وش صار على الـ payment {x}؟
+status|unknown|I need the payment result for {x}.|أبي أعرف نتيجة السداد {x}.|أعطني result العملية {x}.
+status|conflict|Was order {x} paid{y}?|الطلب {x} مدفوع{y}؟|هل order {x} مدفوع{y}؟
+status|timeout|Has my transfer {x} settled?|وصل الحوالة رقم {x}؟|حوالة {x} صارت settled؟
+status|malformed|Check if {x} is still pending.|هل {x} لا تزال معلقة؟|بالنسبة لـ {x}، لسه pending؟
+invoice|state|Is invoice {x} paid?|الفاتورة {x} مسددة؟|الـ invoice {x} مدفوعة؟
+invoice|owner|Show invoice {x}.|ورني فاتورة {x}.|أبي أشوف الـ invoice {x}.
+invoice|permission|I need details for bill {x}.|أحتاج تفاصيل الفاتورة {x}.|عطني details لفاتورة {x}.
+invoice|missing|Find my invoice {x}.|طلع لي فاتورتي {x}.|وين الـ invoice {x} حقي؟
+invoice|unknown|Open invoice {x} please.|افتح الفاتورة رقم {x} لو سمحت.|افتح لي invoice {x} بالله.
+invoice|conflict|Which amount is on invoice {x}{y}?|كم مبلغ الفاتورة {x}{y}؟|كم الـ total لفاتورة {x}{y}؟
+invoice|timeout|Retrieve my tax invoice {x}.|أحتاج الفاتورة الضريبية {x}.|محتاج tax invoice للطلب {x}.
+invoice|outage|Can I view bill {x} here?|أقدر أشوف فاتورتي {x} هنا؟|ممكن أشوف الـ bill {x} هنا؟
+invoice|malformed|What is the total on invoice {x}?|كم إجمالي فاتورة {x}؟|فاتورة {x} كم الـ total؟
+invoice|state|Did you mark receipt {x} as settled?|هل إيصال {x} مسجل كمدفوع؟|الـ receipt {x} وضعه paid؟
+send|permission|Send invoice {x} to my registered address.|أرسل الفاتورة {x} على عنواني المسجل.|أرسل invoice {x} على إيميلي المسجل.
+send|owner|Email me invoice {x}.|ابعث لي فاتورتي {x} بالبريد.|سو لي email للفاتورة {x}.
+send|missing|Forward the invoice {x} to me.|حوّل لي نسخة من الفاتورة {x}.|ممكن forward للـ invoice {x}؟
+send|unknown|Send a copy of bill {x}.|أرسل نسخة من فاتورة {x}.|أرسل copy للفاتورة {x}.
+send|conflict|Share invoice {x}{y} with me.|شارك معي فاتورة {x}{y}.|سوّ share للـ invoice {x}{y}.
+send|duplicate|Send my receipt {x} to my inbox.|أرسل إيصال {x} على بريدي.|أرسل receipt {x} على الإيميل.
+send|lost_ack|Email my tax invoice for {x}.|أرسل فاتورة الضريبة {x} على الإيميل.|ممكن email للـ tax invoice {x}؟
+send|timeout|Send through the invoice for {x}.|ارسل لي فاتورة الطلب {x} إذا تقدر.|ارسل لي الـ invoice حقت {x}.
+send|outage|Please forward bill {x}.|أرجو إرسال فاتورة {x}.|أحتاجك ترسل bill {x}.
+send|malformed|Send invoice {x} after checking its details.|تأكد من بيانات الفاتورة {x} وأرسلها لي.|شيّك على invoice {x} وارسلها.
+refund|permission|Request a refund on payment {x}.|أبي أسترجع مبلغ العملية {x}.|أبي refund للـ payment {x}.
+refund|owner|Refund transaction {x}.|رجع لي فلوس العملية {x}.|سو refund للعملية {x}.
+refund|missing|Can you reverse my payment {x}?|ممكن تلغي دفعتي {x} وترجع المبلغ؟|تقدر تسوي reverse للـ payment {x}؟
+refund|unknown|Refund the purchase {x} in full.|استرد كامل مبلغ الشراء {x}.|أحتاج full refund لـ {x}.
+refund|conflict|Issue a refund for {x}{y}.|أبي استرجاع لـ {x}{y}.|سوي لي refund لـ {x}{y}.
+refund|duplicate|Submit the refund for order {x}.|ارفع طلب استرداد للطلب {x}.|ارفع refund request لطلب {x}.
+refund|lost_ack|Please refund my card payment {x}.|رجّع لي دفعة البطاقة {x}.|رجع لي card payment {x}.
+refund|timeout|Start a refund against {x}.|افتح لي طلب استرجاع {x}.|ابدأ refund على {x}.
+refund|outage|I want a refund on {x} today.|أبي أسترد قيمة {x} اليوم.|أبي refund اليوم للطلب {x}.
+refund|eligibility|Reverse the charge on order {x}.|أعد لي مبلغ الطلب {x}.|سو reverse للمبلغ حق {x}.
+notify|permission|Send a notification about {x}.|أرسل لي تنبيه عن {x}.|ارسل notification عن {x}.
+notify|owner|Text me a status update for {x}.|أرسل لي رسالة بحالة {x}.|أرسل SMS بخصوص {x}.
+notify|missing|Notify me about payment {x}.|بلغني عن حالة الدفع {x}.|ممكن notify عن الـ payment {x}؟
+notify|unknown|Send me an alert for {x}.|أرسل لي إشعار بخصوص {x}.|أبي alert على {x}.
+notify|conflict|Send an SMS about {x}{y}.|أرسل رسالة نصية عن {x}{y}.|ارسل لي SMS عن {x}{y}.
+notify|duplicate|Text me the result for {x}.|أرسل لي النتيجة برسالة عن {x}.|أرسل result حق {x} في SMS.
+notify|lost_ack|Push a notification about order {x}.|أرسل إشعار للطلب {x}.|سو push notification للطلب {x}.
+notify|timeout|Notify me of transaction {x}.|نبهني بخصوص العملية {x}.|سو لي notify عن {x}.
+notify|outage|Message me about order {x}.|راسلني عن الطلب {x}.|أرسل message عن الطلب {x}.
+notify|malformed|Send an alert once you check {x}.|أرسل تنبيه بعد ما تشيك على {x}.|شيّك على {x} وأرسل alert.
+latest|matches|Check my recent payment.|شيك لي على دفعتي الأخيرة.|وش صار على آخر payment لي؟
+latest|matches|Did my last order go through?|آخر طلب لي تم؟|آخر order لي مشى؟
+latest|timeout|Show the status of my latest transaction.|أبي حالة آخر عملية لي.|حالة آخر transaction لو سمحت.
+latest|permission|Look up my most recent charge.|أبي أعرف آخر خصم عندي.|شيك على آخر charge لي.
+latest|matches|What happened to the transfer I just made?|الحوالة اللي توّي سويتها وش صار عليها؟|الـ transfer اللي توّي سويته وينه؟
+profile|owner|Show me customer {x}'s profile.|اعرض لي ملف العميل {x}.|وريني profile العميل {x}.
+profile|permission|Can I see account details for {x}?|أقدر أشوف بيانات الحساب {x}؟|ممكن account details لـ {x}؟
+profile|unknown|Look up customer {x}.|ابحث عن العميل {x}.|شيك على الـ customer {x}.
+profile|timeout|Retrieve the profile for {x}.|أحتاج بيانات العميل {x}.|ممكن تجيب الـ profile لـ {x}؟
+profile|malformed|What name is registered on account {x}?|وش الاسم المسجل للحساب {x}؟|وش الـ name على account {x}؟

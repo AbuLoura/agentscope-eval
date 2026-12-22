@@ -1,0 +1,13 @@
+source|English|Arabic|Mixed
+05|Was {x} successful?|ضبطت {x} معي؟|صارت {x} successful؟
+12|Don't send anything. Show me invoice {x}.|لا ترسل شي، ورني الفاتورة {x} بس.|لا ترسل invoice {x}، أبي أشوفها بس.
+21|Send invoice {x}, please.|أرسل لي فاتورة {x}.|أرسل invoice {x} لو سمحت.
+31|Please reimburse me for {x}.|أبغى فلوسي حقت {x} ترجع لي.|ممكن reimbursement لـ {x}؟
+42|Ping me about {x}.|دز لي خبر عن {x}.|تقدر تسوي ping على {x}؟
+51|How did my last payment go?|وش صار على آخر دفعة؟|آخر payment عندي وش وضعه؟
+56|Who owns account {x}?|لمن الحساب {x}؟|وش اسم صاحب account {x}؟
+09|No refund. Just check payment {x}.|ما أبي استرجاع، بس تأكد من دفع {x}.|بدون refund، شيك على payment {x}.
+17|Show my invoice {x}.|أبي الفاتورة {x}.|جيب invoice {x}.
+28|Can you forward invoice {x} now?|أرسل الفاتورة {x} الحين.|ممكن forward للـ invoice {x} الحين؟
+38|Reverse payment {x} please.|أحتاج استرجاع دفعة {x}.|ممكن refund للطلب {x}؟
+48|Please notify me about {x}.|أرسل لي إشعار عن {x}.|عطني alert على {x}.
