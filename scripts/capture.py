@@ -37,7 +37,10 @@ def capture() -> None:
                 if title!="Execution explorer":
                     page.locator(".js-plotly-plot").first.wait_for()
                 else:
-                    page.get_by_text("F27-1-EN",exact=True).first.wait_for()
+                    # The selectbox can expose its current ID only as the input value.
+                    # Check visible evidence that the expected trace and outcome rendered.
+                    page.locator(".q").filter(has_text="INV-1027").wait_for()
+                    page.get_by_text("Simulated send confirmed for INV-1027.", exact=True).wait_for()
                 page.wait_for_timeout(1200)
                 assert page.locator('[data-testid="stException"]').count()==0
                 page.screenshot(path=OUT/(title.lower().replace(" ","-")+".png"),full_page=True)
